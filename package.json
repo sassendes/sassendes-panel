@@ -1,0 +1,52 @@
+{
+  "name": "sassendes-panel",
+  "version": "2.0.0",
+  "description": "Sassendes Tweaking Panel - Windows Optimizer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --config"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "sudo-prompt": "^9.2.1"
+  },
+  "build": {
+    "appId": "sassendes.tweaking.panel",
+    "productName": "Sassendes Panel",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": null,
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Sassendes Panel",
+      "installerIcon": null,
+      "uninstallerIcon": null
+    },
+    "extraMetadata": {
+      "main": "main.js"
+    }
+  }
+}

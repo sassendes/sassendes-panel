@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sassendes Panel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="noise"></div>
+  <div class="grid-bg"></div>
+  <div class="scanline"></div>
+
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-brand">
+      <span class="titlebar-logo">S</span>
+      <span>SASSENDES PANEL</span>
+    </div>
+    <div class="titlebar-actions">
+      <button class="tb-btn" onclick="window.api.window.minimize()">─</button>
+      <button class="tb-btn" onclick="window.api.window.maximize()">□</button>
+      <button class="tb-btn tb-close" onclick="window.api.window.close()">✕</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="hero-badge">v2.0</span>
+          <span class="hero-badge badge-free">FREE</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-line">
+            <span class="letter letter-s">S</span>
+            <span class="letter letter-a">A</span>
+            <span class="letter letter-ss">S</span>
+            <span class="letter letter-se">S</span>
+            <span class="letter letter-e">E</span>
+            <span class="letter letter-n">N</span>
+            <span class="letter letter-d">D</span>
+            <span class="letter letter-e2">E</span>
+            <span class="letter letter-ss2">S</span>
+          </span>
+        </h1>
+        <p class="hero-sub">Tweaking Panel</p>
+        <p class="hero-desc">Safe-by-design Windows optimizer. Restore point + registry backup made before changes.</p>
+      </div>
+      <div class="hero-divider">
+        <span class="hero-divider-icon">⚡</span>
+      </div>
+    </header>
+
+    <div class="oneclick-section">
+      <button class="btn-oneclick" id="btnOneClick">
+        <div class="btn-oneclick-icon">⚡</div>
+        <div>
+          <div class="btn-oneclick-title">One-Click Optimize</div>
+          <div class="btn-oneclick-sub">Apply all safe tweaks at once</div>
+        </div>
+        <div class="btn-oneclick-ripple"></div>
+      </button>
+      <div class="oneclick-progress" id="oneclickProgress" style="display:none">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">Applying tweaks...</span>
+      </div>
+    </div>
+
+    <div class="section-label">
+      <span class="section-label-text">TWEAKS</span>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="grid" id="tweakGrid">
+      <div class="card" data-tweak="power">
+        <div class="card-glow"></div>
+        <div class="card-icon">⚡</div>
+        <div class="card-body">
+          <h3>Power & CPU</h3>
+          <p>Core parking off, C-states off, HPET kill, mem-compress off</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-power">Ready</span>
+          <button class="btn-apply">Apply</button>
+        </div>
+      </div>
+
+      <div class="card" data-tweak="network">
+        <div class="card-glow"></div>
+        <div class="card-icon">🌐</div>
+        <div class="card-body">
+          <h3>Network</h3>
+          <p>Latency tweaks, ack frequency, TCP parameters</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-network">Ready</span>
+          <button class="btn-apply">Apply</button>
+        </div>
+      </div>
+
+      <div class="card" data-tweak="gpu">
+        <div class="card-glow"></div>
+        <div class="card-icon">🎮</div>
+        <div class="card-body">
+          <h3>GPU</h3>
+          <p>MSI mode, P-state off, NVIDIA/AMD driver tweaks</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-gpu">Ready</span>
+          <button class="btn-apply">Apply</button>
+        </div>
+      </div>
+
+      <div class="card" data-tweak="input">
+        <div class="card-glow"></div>
+        <div class="card-icon">🖱️</div>
+        <div class="card-body">
+          <h3>Input</h3>
+          <p>Mouse accel off, queue sizes, keyboard response</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-input">Ready</span>
+          <button class="btn-apply">Apply</button>
+        </div>
+      </div>
+
+      <div class="card" data-tweak="privacy">
+        <div class="card-glow"></div>
+        <div class="card-icon">🔒</div>
+        <div class="card-body">
+          <h3>Privacy & Debloat</h3>
+          <p>Telemetry off, ads off, DiagTrack disabled, Game DVR off</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-privacy">Ready</span>
+          <button class="btn-apply">Apply</button>
+        </div>
+      </div>
+
+      <div class="card" data-tweak="visual">
+        <div class="card-glow"></div>
+        <div class="card-icon">✨</div>
+        <div class="card-body">
+          <h3>Visual Performance</h3>
+          <p>Animations off, visual effects disabled</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-visual">Ready</span>
+          <button class="btn-apply">Apply</button>
+        </div>
+      </div>
+
+      <div class="card" data-tweak="gameboost">
+        <div class="card-glow"></div>
+        <div class="card-icon">🎯</div>
+        <div class="card-body">
+          <h3>Game Boost</h3>
+          <p>CPU priority for Fortnite, Valorant, CS2, Siege, Apex</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-gameboost">Ready</span>
+          <button class="btn-apply">Apply</button>
+        </div>
+      </div>
+
+      <div class="card" data-tweak="system">
+        <div class="card-glow"></div>
+        <div class="card-icon">⚙️</div>
+        <div class="card-body">
+          <h3>System</h3>
+          <p>UAC off, kernel timers, fsutil, lastaccess off</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-system">Ready</span>
+          <button class="btn-apply">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label nuclear-label">
+      <div class="section-label-line"></div>
+      <span class="section-label-text nuclear-text">NUCLEAR ZONE</span>
+      <div class="section-label-line"></div>
+    </div>
+    <p class="nuclear-desc">These actions are hard or impossible to undo. Each requires confirmation.</p>
+
+    <div class="grid nuclear-grid" id="nuclearGrid">
+      <div class="card card-nuclear" data-nuke="store">
+        <div class="card-glow"></div>
+        <div class="card-icon">📦</div>
+        <div class="card-body">
+          <h3>Remove Store & Xbox</h3>
+          <p>Removes Microsoft Store and all Xbox apps</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-store">Ready</span>
+          <button class="btn-nuke">Nuke</button>
+        </div>
+      </div>
+
+      <div class="card card-nuclear" data-nuke="onedrive">
+        <div class="card-glow"></div>
+        <div class="card-icon">☁️</div>
+        <div class="card-body">
+          <h3>Remove OneDrive</h3>
+          <p>Uninstalls OneDrive and removes integration</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-onedrive">Ready</span>
+          <button class="btn-nuke">Nuke</button>
+        </div>
+      </div>
+
+      <div class="card card-nuclear" data-nuke="defender">
+        <div class="card-glow"></div>
+        <div class="card-icon">🛡️</div>
+        <div class="card-body">
+          <h3>Disable Defender</h3>
+          <p>YOU WILL HAVE NO ANTIVIRUS. Real security risk.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-defender">Ready</span>
+          <button class="btn-nuke">Nuke</button>
+        </div>
+      </div>
+
+      <div class="card card-nuclear" data-nuke="update">
+        <div class="card-glow"></div>
+        <div class="card-icon">📡</div>
+        <div class="card-body">
+          <h3>Disable Windows Update</h3>
+          <p>No security patches. Reversible by re-enabling services.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-update">Ready</span>
+          <button class="btn-nuke">Nuke</button>
+        </div>
+      </div>
+
+      <div class="card card-nuclear" data-nuke="edge">
+        <div class="card-glow"></div>
+        <div class="card-icon">🌍</div>
+        <div class="card-body">
+          <h3>Remove Edge</h3>
+          <p>Edge browser removed. WebView2 kept for apps.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-status" id="status-edge">Ready</span>
+          <button class="btn-nuke">Nuke</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-os">
+      <span class="footer-os-icon">⟨⟩</span>
+      OPEN SOURCE &nbsp;·&nbsp; <a class="footer-os-link" href="https://github.com/sassendes" target="_blank">github.com/sassendes</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="confirmOverlay" style="display:none">
+    <div class="modal">
+      <div class="modal-icon">☢️</div>
+      <h2 class="modal-title">Confirm Nuclear Action</h2>
+      <p class="modal-desc" id="confirmDesc">This action is irreversible. Are you sure?</p>
+      <div class="modal-input-group">
+        <label class="modal-label">Type <strong id="confirmWord">NUKE</strong> to confirm:</label>
+        <input class="modal-input" id="confirmInput" placeholder="Type the confirmation word..." autofocus>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn modal-cancel" id="confirmCancel">Cancel</button>
+        <button class="modal-btn modal-go" id="confirmGo" disabled>Execute</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
